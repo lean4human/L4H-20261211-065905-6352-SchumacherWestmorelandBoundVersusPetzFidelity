@@ -24,6 +24,30 @@
           "value": "给出有限维见证的严格证明，可以证实数值报告中的两个严格不等式，并排除 Schumacher–Westmoreland 下界和普通 Petz 保真度之间的统一次序。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive square roots handle singular inputs and states. A vanishing trace argument represents positive infinite divergence and yields the real score zero.",
+        "correspondence": {
+          "conclusion": "One instance has the Schumacher–Westmoreland bound strictly below ordinary Petz, and a separately chosen one has that bound strictly above ordinary Petz.",
+          "correspondence": "The target takes base-two exponentials of the two logarithmic scores. The first score is the squared sandwich-root trace and the second is a supremum of squared Petz affinities.",
+          "definitions": "The joint state comes from the purified input and a complementary channel. The two definitions use the non-minimized sandwiched and singly minimized Petz Rényi information of order one half.",
+          "hypotheses": "The systems are finite dimensional and complex, the input is an arbitrary density operator, and the noise channel is completely positive and trace preserving.",
+          "reviewer": "site-review-C32pBj__oYyjhoijdGto8KzR0IYc4YhAbi76phqRnG8",
+          "scope": "Question Two is the independent bound comparison on page eight. Both directions are reported numerically on page nine and discussed in the conclusion on page ten.",
+          "source_statement": "Laura Burri’s Question Two in Section Three subsection C asks how the specified Schumacher–Westmoreland lower bound compares with the exact ordinary Petz entanglement fidelity."
+        },
+        "dependencies": "Section Two supplies density, channel, and Rényi definitions. Corollaries Two and Five supply the identification of the two logarithmic quantities. The Lean target imports Mathlib.",
+        "domains": "Positive finite dimensions, a normalized purification vector, and a Stinespring isometry realize the physical domain. The Petz optimization ranges over all environment densities.",
+        "evidence": {
+          "audit_sha256": "3073c331d6a767618da2188d31f8344f47bd5a68227d522f4529fc79d4f386ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "965cbed7fd46b90e1aa0e9f07c36cd9bd9f92eebb4998fcf58031a5ffb582586"
+        },
+        "nonvacuity": "The domain includes normalized pure inputs and valid channels of positive dimension. The Petz score set is nonempty and bounded above, and either strict direction needs an actual witness.",
+        "preparer": "site-publication-c4a8c352a1810224ec8728407329165a9b39c320",
+        "reviewer": "site-review-C32pBj__oYyjhoijdGto8KzR0IYc4YhAbi76phqRnG8",
+        "source_sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186",
+        "target_digest": "be6d9afd1b78fd1ce0c40599025ca2461208cc6d0bacaf4634542fc6a0e38f3a"
+      },
       "source": {
         "authors": [
           "Laura Burri"
@@ -34,7 +58,7 @@
         "revision": "c4a8c352a1810224ec8728407329165a9b39c320",
         "sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be6d9afd1b78fd1ce0c40599025ca2461208cc6d0bacaf4634542fc6a0e38f3a"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The required positive dimensions exclude empty physical systems and allow rank-deficient input densities and one-dimensional systems.",
+      "clause": "finite-input-and-channel",
+      "conclusion": "Every chosen vector and isometry gives an admissible input density and a completely positive trace-preserving noise channel.",
+      "definitions": "The input density is the partial trace of the normalized vector on the reference and input systems.",
+      "dependencies": "This coordinate representation uses finite-dimensional purification and the Stinespring representation for trace-preserving completely positive maps.",
+      "hypotheses": "The dimension, normalization, and column isometry conditions in lines twenty through twenty-two realize the paper’s finite-dimensional state and channel domain.",
+      "nonvacuity": "The norm-one and isometry requirements allow unit vectors and identity isometries in compatible dimensions, so the domain is inhabited.",
+      "quantifiers": "The four finite dimensions, the input purification, and the isometry are existential within each individual witness.",
+      "scope_and_credit": "Burri states the domain in the preliminaries and opening of Section Three. The target quantifies witnesses in that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial traces apply to arbitrary finite dimensions and preserve positivity and trace without imposing invertibility.",
+      "clause": "complementary-state-and-marginals",
+      "conclusion": "Both scores use the same joint state on the reference and environment, with the same reference marginal.",
+      "definitions": "The vector after the isometry is phi. Summing over the channel output forms omega, and the two following sums give its reference and environment marginals.",
+      "dependencies": "This clause uses the Stinespring complementary-channel definition in Section Two subsection A and ordinary finite matrix partial traces.",
+      "hypotheses": "The isometry acts only on the input index and preserves the vector norm. Its complementary map traces out the channel output.",
+      "nonvacuity": "A normalized vector stays normalized under the isometry, so the reduced joint state and marginals have unit trace.",
+      "quantifiers": "The joint state and both marginals are determined by the same chosen vector and isometry within each instance.",
+      "scope_and_credit": "The paper uses the complementary output in both dual expressions. The target writes its entries directly in a chosen basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive roots apply to singular matrices. If a trace argument is zero, the exponential of the negative extended divergence equals zero.",
+      "clause": "sandwiched-sw-bound",
+      "conclusion": "The square of the real trace of the sandwich root is the base-two exponential of the negative sandwiched divergence at one half.",
+      "definitions": "The sandwich uses the positive square root of the tensor product of the two marginals on both sides of the joint state.",
+      "dependencies": "Equations Two dot Three and Two dot Seven give the divergence. Corollary Two part a identifies its negative as the logarithmic SW lower bound.",
+      "hypotheses": "The positive semidefinite square equations uniquely determine the product root and the sandwich root in their finite matrix spaces.",
+      "nonvacuity": "The sandwich is positive semidefinite and has a positive square root, so its score is defined for every admissible instance.",
+      "quantifiers": "Given an instance, the sandwiched term uses its two actual marginals and has no optimization variable.",
+      "scope_and_credit": "The score represents the specific lower bound proved by Burri for the Schumacher–Westmoreland decoder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular environment states are permitted. The trace of a product of positive semidefinite matrices is real and nonnegative, so taking its real part and squaring is faithful.",
+      "clause": "ordinary-petz-fidelity",
+      "conclusion": "The supremum of the squared real traces is the base-two exponential of the negative singly minimized divergence and gives the ordinary Petz fidelity.",
+      "definitions": "A positive semidefinite rootTau with unit trace of its matrix square is exactly the positive square root of an environment density.",
+      "dependencies": "Equations Two dot Two and Two dot Five give the optimized divergence. Corollary Five part a identifies its negative as the exact logarithmic ordinary Petz fidelity.",
+      "hypotheses": "The positivity and matrix trace constraint on rootTau implement exactly the environment density domain, and the joint and reference roots are already fixed.",
+      "nonvacuity": "The maximally mixed environment state makes the score set nonempty, and trace Cauchy–Schwarz bounds the scores above by one.",
+      "quantifiers": "For each fixed instance, the Petz optimization varies the environment density while retaining the reference marginal.",
+      "scope_and_credit": "The optimization is over environment states in Burri’s expression for the ordinary Petz decoder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either trace argument vanishes the associated divergence has value positive infinity and the associated squared trace has value zero.",
+      "clause": "half-order-definitions-and-singular-cases",
+      "conclusion": "At the stated logarithmic base, the exponentiated negative divergences are the square of the corresponding traces, including their zero boundary values.",
+      "definitions": "At order one half the Petz term uses the trace of the product of the two positive roots, and the sandwiched term uses the trace of the positive root of the sandwich.",
+      "dependencies": "These formulas specialize the paper’s divergence definitions in Equations Two dot Two and Two dot Three to order one half.",
+      "hypotheses": "The density operators are positive semidefinite with unit trace. The target uses their finite positive roots without an inverse or full-support assumption.",
+      "nonvacuity": "The finite positive square roots exist uniquely, and the environment score set is inhabited and bounded on the required domain.",
+      "quantifiers": "The definitions apply to pairs of density operators, with the second operator instantiated by the product specified for each comparison.",
+      "scope_and_credit": "The target uses the trace-squared forms to express the same comparisons on ordinary real scores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails each strict comparison. The base-two exponential preserves strict order on the logarithmic quantities including negative infinity.",
+      "clause": "opposite-strict-directions",
+      "conclusion": "The sandwiched divergence being larger gives the strict SW bound below Petz, and the sandwiched divergence being smaller gives the strict SW bound above Petz.",
+      "definitions": "The compared quantities are the exponentials of the respective negative divergences, with Petz minimized over the environmental state.",
+      "dependencies": "The identification of the scores follows from Equations Three dot Five and Three dot Twelve. The order comparison is the exact proof obligation.",
+      "hypotheses": "Each conjunct separately requires every witness condition for a valid instance and evaluates both scores on the same complementary state.",
+      "nonvacuity": "The independent witnesses challenge both weak uniform orderings. Figure Two supplies numerical evidence for two strict directions.",
+      "quantifiers": "The target has two independent existential witnesses, so the dimensions, state, and channel may differ between the two conjuncts.",
+      "scope_and_credit": "Laura Burri posed Question Two on page eight and reported its two directions numerically on pages nine and ten.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "965cbed7fd46b90e1aa0e9f07c36cd9bd9f92eebb4998fcf58031a5ffb582586",
+  "repository": "lean4human/L4H-20261211-065905-6352-SchumacherWestmorelandBoundVersusPetzFidelity",
+  "reviewer_operation": "site-review-C32pBj__oYyjhoijdGto8KzR0IYc4YhAbi76phqRnG8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement keeps the finite-dimensional domain, the common complementary output and its marginals, the two order-one-half expressions with the precise Petz optimization, the singular-state convention, and the two independently quantified strict comparisons. The mathematical equivalents come from Question Two and Corollaries Two and Five. The numerical results motivate the proof obligation for both directions.",
+  "source_digest": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186",
+  "target_id": "proposition"
+}
