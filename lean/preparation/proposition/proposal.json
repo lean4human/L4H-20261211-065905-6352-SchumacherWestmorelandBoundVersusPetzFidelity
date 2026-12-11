@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All systems are finite-dimensional complex Hilbert spaces. Let $\\rho_A$ be any density operator and $\\mathcal N_{A\\to B}$ any completely positive trace-preserving map. Let $\\lvert\\psi\\rangle_{RA}$ be a purification of $\\rho_A$, and let $\\mathcal N^c_{A\\to E}$ be a complementary channel obtained from a Stinespring isometry of $\\mathcal N_{A\\to B}$. Write $\\omega_{RE}=(\\operatorname{id}_R\\otimes\\mathcal N^c_{A\\to E})(\\lvert\\psi\\rangle\\langle\\psi\\rvert_{RA})$ and let $\\omega_R$ and $\\omega_E$ be its marginals. The infimum ranges over all density operators $\\tau_E$ on $E$. No full-rank restriction applies.",
+      "id": "finite-input-and-channel",
+      "lean_fragment": "    ∃ (r a b e : ℕ) (psi : Fin r × Fin a → ℂ)\n      (V : Matrix (Fin b × Fin e) (Fin a) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All systems are finite-dimensional complex Hilbert spaces. Let $\\rho_A$ be any density operator and $\\mathcal N_{A\\to B}$ any completely positive trace-preserving map. Let $\\lvert\\psi\\rangle_{RA}$ be a purification of $\\rho_A$, and let $\\mathcal N^c_{A\\to E}$ be a complementary channel obtained from a Stinespring isometry of $\\mathcal N_{A\\to B}$. Write $\\omega_{RE}=(\\operatorname{id}_R\\otimes\\mathcal N^c_{A\\to E})(\\lvert\\psi\\rangle\\langle\\psi\\rvert_{RA})$ and let $\\omega_R$ and $\\omega_E$ be its marginals. The infimum ranges over all density operators $\\tau_E$ on $E$. No full-rank restriction applies.",
+      "id": "complementary-state-and-marginals",
+      "lean_fragment": "      let phi : Fin r × Fin b × Fin e → ℂ :=\n        fun x => ∑ i : Fin a, V (x.2.1, x.2.2) i * psi (x.1, i)\n      let omega : Matrix (Fin r × Fin e) (Fin r × Fin e) ℂ :=\n        Matrix.of fun x y => ∑ j : Fin b, phi (x.1, j, x.2) * star (phi (y.1, j, y.2))\n      let rhoR : Matrix (Fin r) (Fin r) ℂ :=\n        Matrix.of fun i j => ∑ k : Fin e, omega (i, k) (j, k)\n      let rhoE : Matrix (Fin e) (Fin e) ℂ :=\n        Matrix.of fun i j => ∑ k : Fin r, omega (k, i) (k, j)\n      let tensor (X : Matrix (Fin r) (Fin r) ℂ) (Y : Matrix (Fin e) (Fin e) ℂ) :\n          Matrix (Fin r × Fin e) (Fin r × Fin e) ℂ :=\n        Matrix.of fun x y => X x.1 y.1 * Y x.2 y.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the complementary output state $\\omega_{RE}$ defined below, set\n$$\nS(\\omega)=\\widetilde D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\omega_E),\n\\qquad",
+      "id": "sandwiched-sw-bound",
+      "lean_fragment": "        rootOmega.PosSemidef ∧ rootOmega * rootOmega = omega ∧\n        rootProduct.PosSemidef ∧ rootProduct * rootProduct = tensor rhoR rhoE ∧\n        rootSandwich.PosSemidef ∧ rootSandwich * rootSandwich = rootProduct * omega * rootProduct ∧\n        rootR.PosSemidef ∧ rootR * rootR = rhoR ∧\n        let swBound : ℝ := (Matrix.trace rootSandwich).re ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(\\omega)=\\inf_{\\tau_E\\in\\mathcal S(E)} D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\tau_E).",
+      "id": "ordinary-petz-fidelity",
+      "lean_fragment": "        rootR.PosSemidef ∧ rootR * rootR = rhoR ∧\n        let swBound : ℝ := (Matrix.trace rootSandwich).re ^ 2\n        let petzFidelity : ℝ :=\n          sSup {score : ℝ | ∃ rootTau : Matrix (Fin e) (Fin e) ℂ,\n            rootTau.PosSemidef ∧ Matrix.trace (rootTau * rootTau) = 1 ∧\n            score = (Matrix.trace (rootOmega * tensor rootR rootTau)).re ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For density operators $X,Y$, use\n$$\nD_{1/2}(X\\Vert Y)=-2\\log_2\\operatorname{tr}(X^{1/2}Y^{1/2}),\n\\qquad\n\\widetilde D_{1/2}(X\\Vert Y)=-2\\log_2\\operatorname{tr}\\bigl[(Y^{1/2}XY^{1/2})^{1/2}\\bigr].\n$$\nEach divergence is $+\\infty$ when its trace argument vanishes. All square roots are the positive semidefinite roots, including for singular operators.",
+      "id": "half-order-definitions-and-singular-cases",
+      "lean_fragment": "      ∃ (rootOmega rootProduct rootSandwich : Matrix (Fin r × Fin e) (Fin r × Fin e) ℂ)\n        (rootR : Matrix (Fin r) (Fin r) ℂ),\n        rootOmega.PosSemidef ∧ rootOmega * rootOmega = omega ∧\n        rootProduct.PosSemidef ∧ rootProduct * rootProduct = tensor rhoR rhoE ∧\n        rootSandwich.PosSemidef ∧ rootSandwich * rootSandwich = rootProduct * omega * rootProduct ∧\n        rootR.PosSemidef ∧ rootR * rootR = rhoR ∧\n        let swBound : ℝ := (Matrix.trace rootSandwich).re ^ 2\n        let petzFidelity : ℝ :=\n          sSup {score : ℝ | ∃ rootTau : Matrix (Fin e) (Fin e) ℂ,\n            rootTau.PosSemidef ∧ Matrix.trace (rootTau * rootTau) = 1 ∧\n            score = (Matrix.trace (rootOmega * tensor rootR rootTau)).re ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two logarithmic quantities in Question Two are respectively $-S(\\omega)$ and $-P(\\omega)$. Establish the two strict directions reported numerically by Burri: exhibit one admissible instance with $S(\\omega)>P(\\omega)$ and another admissible instance with $S(\\omega)<P(\\omega)$. The two instances may use different dimensions, states and channels.",
+      "id": "opposite-strict-directions",
+      "lean_fragment": "        let swBound : ℝ := (Matrix.trace rootSandwich).re ^ 2\n        let petzFidelity : ℝ :=\n          sSup {score : ℝ | ∃ rootTau : Matrix (Fin e) (Fin e) ℂ,\n            rootTau.PosSemidef ∧ Matrix.trace (rootTau * rootTau) = 1 ∧\n            score = (Matrix.trace (rootOmega * tensor rootR rootTau)).re ^ 2}\n        compare swBound petzFidelity\n  hasWitness (fun sw petz => sw < petz) ∧ hasWitness (fun sw petz => petz < sw)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c4a8c352a1810224ec8728407329165a9b39c320",
+  "reading": {
+    "en": {
+      "contribution": "A proof would provide two admissible instances with opposite strict comparisons, establish the numerical conclusion exactly, and rule out either uniform ordering.",
+      "credit": "Laura Burri posed Question Two in the first arXiv version and reported both strict directions numerically. Her two corollaries identify the logarithmic lower bound and the exact logarithmic fidelity in terms of Rényi mutual information of order one half.",
+      "motivation": "Determine whether a proven lower bound for the Schumacher–Westmoreland decoder ever crosses the exact entanglement fidelity of the ordinary Petz decoder in finite-dimensional one-shot entanglement transmission.",
+      "statement": "Can one inequality order the Schumacher–Westmoreland logarithmic lower bound and the exact logarithmic entanglement fidelity of the ordinary Petz decoder for every one-shot entanglement transmission instance?\n\nFor the complementary output state $\\omega_{RE}$ defined below, set\n$$\nS(\\omega)=\\widetilde D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\omega_E),\n\\qquad\nP(\\omega)=\\inf_{\\tau_E\\in\\mathcal S(E)} D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\tau_E).\n$$\nThe two logarithmic quantities in Question Two are respectively $-S(\\omega)$ and $-P(\\omega)$. Establish the two strict directions reported numerically by Burri: exhibit one admissible instance with $S(\\omega)>P(\\omega)$ and another admissible instance with $S(\\omega)<P(\\omega)$. The two instances may use different dimensions, states and channels.",
+      "title": "Schumacher–Westmoreland fidelity bound versus Petz fidelity"
+    },
+    "zh": {
+      "contribution": "严格证明应给出两个合格实例，分别实现相反的严格比较，从而严格确立原文的数值结论并排除两种统一次序。",
+      "credit": "Laura Burri 在首版预印本中提出第二问，并数值报告了两个严格方向。她的两条推论将对数下界与精确对数保真度分别表示为相应的二分之一阶 Rényi 互信息的负值。",
+      "motivation": "比较有限维单次纠缠传输中 Schumacher–Westmoreland 译码器的已证纠缠保真度下界与普通 Petz 译码器的精确保真度，确定二者能否统一次序。",
+      "statement": "在所有单次纠缠传输实例上，Schumacher–Westmoreland 纠缠保真度的对数下界与普通 Petz 译码器的精确对数纠缠保真度是否存在统一的大小次序？\n\n对下文定义的互补输出态 $\\omega_{RE}$，令\n$$\nS(\\omega)=\\widetilde D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\omega_E),\n\\qquad\nP(\\omega)=\\inf_{\\tau_E\\in\\mathcal S(E)} D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\tau_E).\n$$\n第二问中的两个对数量依次为 $-S(\\omega)$ 和 $-P(\\omega)$。请严格证实 Burri 数值报告的两个方向：找到一个符合条件的实例使 $S(\\omega)>P(\\omega)$，再找到另一个符合条件的实例使 $S(\\omega)<P(\\omega)$。两个实例的维数、状态和信道均可以不同。",
+      "title": "Schumacher–Westmoreland 纠缠保真度下界与 Petz 纠缠保真度的比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065905-6352-SchumacherWestmorelandBoundVersusPetzFidelity",
+  "review_scope": {
+    "boundary_cases": "The positive square roots handle singular inputs and states. A vanishing trace argument represents positive infinite divergence and yields the real score zero.",
+    "correspondence": {
+      "conclusion": "One instance has the Schumacher–Westmoreland bound strictly below ordinary Petz, and a separately chosen one has that bound strictly above ordinary Petz.",
+      "correspondence": "The target takes base-two exponentials of the two logarithmic scores. The first score is the squared sandwich-root trace and the second is a supremum of squared Petz affinities.",
+      "definitions": "The joint state comes from the purified input and a complementary channel. The two definitions use the non-minimized sandwiched and singly minimized Petz Rényi information of order one half.",
+      "hypotheses": "The systems are finite dimensional and complex, the input is an arbitrary density operator, and the noise channel is completely positive and trace preserving.",
+      "reviewer": "site-review-C32pBj__oYyjhoijdGto8KzR0IYc4YhAbi76phqRnG8",
+      "scope": "Question Two is the independent bound comparison on page eight. Both directions are reported numerically on page nine and discussed in the conclusion on page ten.",
+      "source_statement": "Laura Burri’s Question Two in Section Three subsection C asks how the specified Schumacher–Westmoreland lower bound compares with the exact ordinary Petz entanglement fidelity."
+    },
+    "dependencies": "Section Two supplies density, channel, and Rényi definitions. Corollaries Two and Five supply the identification of the two logarithmic quantities. The Lean target imports Mathlib.",
+    "domains": "Positive finite dimensions, a normalized purification vector, and a Stinespring isometry realize the physical domain. The Petz optimization ranges over all environment densities.",
+    "nonvacuity": "The domain includes normalized pure inputs and valid channels of positive dimension. The Petz score set is nonempty and bounded above, and either strict direction needs an actual witness.",
+    "preparer": "site-publication-c4a8c352a1810224ec8728407329165a9b39c320",
+    "reviewer": "site-review-C32pBj__oYyjhoijdGto8KzR0IYc4YhAbi76phqRnG8",
+    "source_sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186",
+    "target_digest": "be6d9afd1b78fd1ce0c40599025ca2461208cc6d0bacaf4634542fc6a0e38f3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Burri"
+    ],
+    "locator": "Section Three, subsection C, Question Two, page eight. The numerical answer is on page nine. The comparison is discussed in Section Four, page ten.",
+    "path": "README.md",
+    "prior_credit": "Laura Burri posed the question and reported numerical examples in both strict directions. Her Corollaries Two and Five identify the two logarithmic expressions used in the comparison.",
+    "revision": "c4a8c352a1810224ec8728407329165a9b39c320",
+    "sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186"
+  },
+  "source_digest": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186",
+  "sources": {
+    "README.md": {
+      "sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let hasWitness (compare : ℝ → ℝ → Prop) : Prop :=\n    ∃ (r a b e : ℕ) (psi : Fin r × Fin a → ℂ)\n      (V : Matrix (Fin b × Fin e) (Fin a) ℂ),\n      let phi : Fin r × Fin b × Fin e → ℂ :=\n        fun x => ∑ i : Fin a, V (x.2.1, x.2.2) i * psi (x.1, i)\n      let omega : Matrix (Fin r × Fin e) (Fin r × Fin e) ℂ :=\n        Matrix.of fun x y => ∑ j : Fin b, phi (x.1, j, x.2) * star (phi (y.1, j, y.2))\n      let rhoR : Matrix (Fin r) (Fin r) ℂ :=\n        Matrix.of fun i j => ∑ k : Fin e, omega (i, k) (j, k)\n      let rhoE : Matrix (Fin e) (Fin e) ℂ :=\n        Matrix.of fun i j => ∑ k : Fin r, omega (k, i) (k, j)\n      let tensor (X : Matrix (Fin r) (Fin r) ℂ) (Y : Matrix (Fin e) (Fin e) ℂ) :\n          Matrix (Fin r × Fin e) (Fin r × Fin e) ℂ :=\n        Matrix.of fun x y => X x.1 y.1 * Y x.2 y.2\n      0 < r ∧ 0 < a ∧ 0 < b ∧ 0 < e ∧\n      (∑ x : Fin r × Fin a, Complex.normSq (psi x)) = 1 ∧\n      V.conjTranspose * V = 1 ∧\n      ∃ (rootOmega rootProduct rootSandwich : Matrix (Fin r × Fin e) (Fin r × Fin e) ℂ)\n        (rootR : Matrix (Fin r) (Fin r) ℂ),\n        rootOmega.PosSemidef ∧ rootOmega * rootOmega = omega ∧\n        rootProduct.PosSemidef ∧ rootProduct * rootProduct = tensor rhoR rhoE ∧\n        rootSandwich.PosSemidef ∧ rootSandwich * rootSandwich = rootProduct * omega * rootProduct ∧\n        rootR.PosSemidef ∧ rootR * rootR = rhoR ∧\n        let swBound : ℝ := (Matrix.trace rootSandwich).re ^ 2\n        let petzFidelity : ℝ :=\n          sSup {score : ℝ | ∃ rootTau : Matrix (Fin e) (Fin e) ℂ,\n            rootTau.PosSemidef ∧ Matrix.trace (rootTau * rootTau) = 1 ∧\n            score = (Matrix.trace (rootOmega * tensor rootR rootTau)).re ^ 2}\n        compare swBound petzFidelity\n  hasWitness (fun sw petz => sw < petz) ∧ hasWitness (fun sw petz => petz < sw)\n",
+    "state": "preparing",
+    "target_digest": "be6d9afd1b78fd1ce0c40599025ca2461208cc6d0bacaf4634542fc6a0e38f3a"
+  },
+  "target_id": "proposition"
+}
