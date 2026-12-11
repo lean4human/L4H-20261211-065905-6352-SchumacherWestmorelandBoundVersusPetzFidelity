@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065905-6352-SchumacherWestmorelandBoundVersusPetzFidelity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can one inequality order the Schumacher–Westmoreland logarithmic lower bound and the exact logarithmic entanglement fidelity of the ordinary Petz decoder for every one-shot entanglement transmission instance?\n\nFor the complementary output state $\\omega_{RE}$ defined below, set\n$$\nS(\\omega)=\\widetilde D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\omega_E),\n\\qquad\nP(\\omega)=\\inf_{\\tau_E\\in\\mathcal S(E)} D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\tau_E).\n$$\nThe two logarithmic quantities in Question Two are respectively $-S(\\omega)$ and $-P(\\omega)$. Establish the two strict directions reported numerically by Burri: exhibit one admissible instance with $S(\\omega)>P(\\omega)$ and another admissible instance with $S(\\omega)<P(\\omega)$. The two instances may use different dimensions, states and channels.",
+          "title": "Schumacher–Westmoreland fidelity bound versus Petz fidelity",
+          "value": "An exact proof with finite-dimensional witnesses would certify both reported strict inequalities and rule out a uniform ordering between the Schumacher–Westmoreland lower bound and the ordinary Petz fidelity."
+        },
+        "zh": {
+          "statement": "在所有单次纠缠传输实例上，Schumacher–Westmoreland 纠缠保真度的对数下界与普通 Petz 译码器的精确对数纠缠保真度是否存在统一的大小次序？\n\n对下文定义的互补输出态 $\\omega_{RE}$，令\n$$\nS(\\omega)=\\widetilde D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\omega_E),\n\\qquad\nP(\\omega)=\\inf_{\\tau_E\\in\\mathcal S(E)} D_{1/2}(\\omega_{RE}\\Vert\\omega_R\\otimes\\tau_E).\n$$\n第二问中的两个对数量依次为 $-S(\\omega)$ 和 $-P(\\omega)$。请严格证实 Burri 数值报告的两个方向：找到一个符合条件的实例使 $S(\\omega)>P(\\omega)$，再找到另一个符合条件的实例使 $S(\\omega)<P(\\omega)$。两个实例的维数、状态和信道均可以不同。",
+          "title": "Schumacher–Westmoreland 纠缠保真度下界与 Petz 纠缠保真度的比较",
+          "value": "给出有限维见证的严格证明，可以证实数值报告中的两个严格不等式，并排除 Schumacher–Westmoreland 下界和普通 Petz 保真度之间的统一次序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laura Burri"
+        ],
+        "locator": "Section Three, subsection C, Question Two, page eight. The numerical answer is on page nine. The comparison is discussed in Section Four, page ten.",
+        "path": "README.md",
+        "prior_credit": "Laura Burri posed the question and reported numerical examples in both strict directions. Her Corollaries Two and Five identify the two logarithmic expressions used in the comparison.",
+        "revision": "c4a8c352a1810224ec8728407329165a9b39c320",
+        "sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186"
+      },
+      "state": "preparing",
+      "target_digest": "be6d9afd1b78fd1ce0c40599025ca2461208cc6d0bacaf4634542fc6a0e38f3a"
+    }
+  }
 }
