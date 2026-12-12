@@ -31,11 +31,11 @@
         "locator": "Section Three, subsection C, Question Two, page eight. The numerical answer is on page nine. The comparison is discussed in Section Four, page ten.",
         "path": "README.md",
         "prior_credit": "Laura Burri posed the question and reported numerical examples in both strict directions. Her Corollaries Two and Five identify the two logarithmic expressions used in the comparison.",
-        "revision": "c4a8c352a1810224ec8728407329165a9b39c320",
-        "sha256": "893c7f299fd118799919e8c7b23a348db68f1197468eabd45c5d54a0f88d9186"
+        "revision": "adf5b58d0e9dc809d1ad2474a81a58661e1dd7de",
+        "sha256": "06c866293c642cd6b19d714e071cad8224adc4af22980f0b7f1d0b10ba18e769"
       },
       "state": "preparing",
-      "target_digest": "be6d9afd1b78fd1ce0c40599025ca2461208cc6d0bacaf4634542fc6a0e38f3a"
+      "target_digest": "01b3cf866d6a3cb928b1ec9a7a219bcaf2105b3d72b01aaf60eb924d39e936a9"
     }
   }
 }
