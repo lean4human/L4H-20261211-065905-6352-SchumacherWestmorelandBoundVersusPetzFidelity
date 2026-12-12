@@ -24,6 +24,30 @@
           "value": "给出有限维见证的严格证明，可以证实数值报告中的两个严格不等式，并排除 Schumacher–Westmoreland 下界和普通 Petz 保真度之间的统一次序。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive semidefinite roots exist for singular operators. A zero trace argument corresponds to an infinite divergence and maps to the real score zero. Equality of the scores in a particular instance witnesses neither strict direction.",
+        "correspondence": {
+          "conclusion": "One admissible instance has the bound strictly below ordinary Petz fidelity, and another admissible instance has the bound strictly above it.",
+          "correspondence": "Exponentiating each logarithmic value to base two yields a squared sandwich-root trace and a supremum of squared Petz overlaps. Because the scores are exponentials of the negatives of the divergences, the strict comparisons reverse relative to the divergences.",
+          "definitions": "Both scores use the same complementary output state in each instance. The bound uses the non-minimized sandwiched Rényi divergence of order one half against the product of both marginals. The Petz fidelity minimizes the Petz divergence of order one half over the second factor, keeping the reference marginal fixed.",
+          "hypotheses": "The dimensions are finite and positive. A unit vector purifies an arbitrary density operator, and an isometry realizes a completely positive trace-preserving channel together with its complementary channel.",
+          "reviewer": "site-review-MqJRz3UrbG2bNTfuOW1wjhY_9BaCyfrWcQN4m8N8vhE",
+          "scope": "The obligation is the two unrestricted existential comparisons in the numerical answer to Question Two. Question One on the same page separately compares the actual fidelities of the two decoders.",
+          "source_statement": "Question Two on page eight of Laura Burri’s first arXiv version compares the specific Schumacher–Westmoreland lower bound of Corollary Two with the exact ordinary Petz fidelity of Corollary Five. The numerical answer on page nine gives both strict directions."
+        },
+        "dependencies": "Section Two gives the density, channel and divergence conventions. Corollaries Two and Five identify the compared quantities. Mathlib supplies finite complex matrix operations and the scoped complex order for positive semidefiniteness.",
+        "domains": "The variables are complex matrices indexed by finite orthonormal bases. The input state is obtained by tracing out the reference system in the purification, and the Petz optimization ranges over every environment density operator.",
+        "evidence": {
+          "audit_sha256": "b9fb8ee1f73098f3167b45304056f8b90de5042b8dd197ce9aae9e719653a5ab",
+          "owner_pull_request": 2,
+          "proposal_sha256": "5420f8ff19222963ad0efe3593dbb981f4ab0187074033fae74f276043988eda"
+        },
+        "nonvacuity": "One-dimensional spaces with a unit input and identity isometry give admissible data. In arbitrary positive environment dimension the state with equal weight on each basis direction makes the Petz score set nonempty. The Cauchy–Schwarz inequality bounds the square of each overlap by one.",
+        "preparer": "site-publication-adf5b58d0e9dc809d1ad2474a81a58661e1dd7de",
+        "reviewer": "site-review-MqJRz3UrbG2bNTfuOW1wjhY_9BaCyfrWcQN4m8N8vhE",
+        "source_sha256": "06c866293c642cd6b19d714e071cad8224adc4af22980f0b7f1d0b10ba18e769",
+        "target_digest": "01b3cf866d6a3cb928b1ec9a7a219bcaf2105b3d72b01aaf60eb924d39e936a9"
+      },
       "source": {
         "authors": [
           "Laura Burri"
@@ -34,7 +58,7 @@
         "revision": "adf5b58d0e9dc809d1ad2474a81a58661e1dd7de",
         "sha256": "06c866293c642cd6b19d714e071cad8224adc4af22980f0b7f1d0b10ba18e769"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01b3cf866d6a3cb928b1ec9a7a219bcaf2105b3d72b01aaf60eb924d39e936a9"
     }
   }
