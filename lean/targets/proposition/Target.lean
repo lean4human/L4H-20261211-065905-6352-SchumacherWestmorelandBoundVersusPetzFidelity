@@ -1,6 +1,6 @@
 import Mathlib
 
-open scoped BigOperators
+open scoped BigOperators ComplexOrder
 
 def wishpool_target_prop : Prop :=
   let hasWitness (compare : ℝ → ℝ → Prop) : Prop :=
