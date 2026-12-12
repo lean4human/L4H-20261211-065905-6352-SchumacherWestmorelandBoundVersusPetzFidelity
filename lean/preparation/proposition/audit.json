@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The purification supports singular input densities, and dimension one is allowed. A zero-dimensional system cannot carry the trace-one state or the isometric image of a nonzero input.",
+      "clause": "finite-input-and-channel",
+      "conclusion": "Every such vector and isometry yields admissible source data. Conversely, a purification and a Stinespring representation of any admissible finite-dimensional input and channel give the specified coordinate data.",
+      "definitions": "The unit vector gives a pure state whose input marginal is the density operator. The isometry has channel-output and environment coordinates in its codomain.",
+      "dependencies": "Use the conventions for systems, states and channels in Section Two A, the purified input in Section Three A, and the complementary channel in Corollaries Two and Five.",
+      "hypotheses": "Strict positivity of each dimension and the unit norm of the vector realize finite nonempty systems and a trace-one pure input. The adjoint times the isometry equals the identity.",
+      "nonvacuity": "With each dimension one, the unit coordinate vector and identity isometry satisfy these conditions independently of either strict comparison.",
+      "quantifiers": "Each witness can choose its own positive dimensions for reference, input, channel output and environment, as well as its own vector and isometry.",
+      "scope_and_credit": "The source and input conditions come from Burri’s finite-dimensional one-shot transmission setting. The finite coordinates encode those conditions for Question Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate sums remain valid with unused environment directions and singular output or marginals. A subsystem of dimension one contributes a single term to the relevant partial trace.",
+      "clause": "complementary-state-and-marginals",
+      "conclusion": "The matrix omega is exactly the state obtained by applying the identity on the reference and the complementary channel on the input. The two marginal matrices have the stated reference and environment indices.",
+      "definitions": "The sum over the input index applies the isometry on the input factor. The output matrix sums over the channel output index, and the two reduced matrices sum over the other subsystem’s diagonal.",
+      "dependencies": "The identities use Stinespring representation, conjugation of the second vector entry in the rank-one operator, the partial trace and the entrywise Kronecker product.",
+      "hypotheses": "The norm and isometry conditions make the three-system vector a unit vector. Taking its rank-one operator and tracing out the channel output gives a trace-one positive semidefinite state.",
+      "nonvacuity": "The complementary state and its marginals are determined for every admissible vector and isometry, so they require no further choice of states to evaluate the scores.",
+      "quantifiers": "For each candidate input and isometry, the pure vector on the three systems, its complementary output, both marginals and the tensor operation are fixed by the indexed formulas.",
+      "scope_and_credit": "Burri expresses both compared quantities on the complementary output in Corollaries Two and Five. Both Lean scores derive their state and marginals from the same witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sandwich root is defined for singular factors. A zero trace yields the real score zero, which is the exponential convention at negative infinity.",
+      "clause": "sandwiched-sw-bound",
+      "conclusion": "Squaring the trace gives the base-two exponential of the negative sandwiched divergence. Corollary Two identifies this as the fidelity lower bound used in Question Two.",
+      "definitions": "The product root and sandwich root are positive semidefinite square roots. The real trace of the sandwich root is the trace in the half-order sandwiched divergence.",
+      "dependencies": "Equation Two dot Three at order one half gives the sandwich trace, Equation Two dot Seven fixes the product marginals, and Corollary Two part a identifies the bound in Equation Three dot Five.",
+      "hypotheses": "Both marginal factors and the joint state are positive semidefinite. The defining square equations and positive semidefiniteness specify the unique roots.",
+      "nonvacuity": "The product and its sandwich admit positive semidefinite roots for every admissible joint state. There is no optimization over an additional environment state in this score.",
+      "quantifiers": "For each chosen witness, the sandwiched quantity is evaluated against its actual product of reference and environment marginals, with both factors fixed.",
+      "scope_and_credit": "The bound comes from Laura Burri’s Corollary Two. Question One concerns actual Schumacher–Westmoreland fidelity and uses a different comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular environment states remain in the optimization, and zero overlaps contribute zero. Taking a supremum does not assume a maximizing state.",
+      "clause": "ordinary-petz-fidelity",
+      "conclusion": "The supremum of squared Petz overlaps is the base-two exponential of the negative infimum of the Petz divergence. Corollary Five identifies it with exact ordinary Petz fidelity.",
+      "definitions": "The square of a positive semidefinite root with trace-one square ranges over all environment density operators. The tensor of the reference and environment roots is the root of their product state.",
+      "dependencies": "Equations Two dot Two and Two dot Five give the half-order overlap and the single minimization. Corollary Five part a equates it to the exact logarithmic fidelity in Equation Three dot Twelve.",
+      "hypotheses": "The joint and reference factors have positive semidefinite roots. The environment root is required to be positive semidefinite and its square has trace one.",
+      "nonvacuity": "Positive environment dimension permits a density proportional to the identity. Each overlap is a nonnegative real trace, and Hilbert–Schmidt Cauchy–Schwarz bounds its square by one.",
+      "quantifiers": "For each witness, the optimization ranges over every environment density, with the joint state and reference marginal determined by that same witness.",
+      "scope_and_credit": "Burri’s Corollary Five part a is the ordinary Petz identity. Its other parts distinguish this decoder from rotated and twirled variants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithmic conventions send a vanishing trace to positive infinite divergence. The square then yields zero and does not require adding a finite logarithm at zero.",
+      "clause": "half-order-definitions-and-singular-cases",
+      "conclusion": "For each comparison state, minus twice the base-two logarithm of the specified trace induces its square as the real fidelity-scale score.",
+      "definitions": "The Petz trace contains the two separate square roots. The sandwiched trace first sandwiches the joint state between two copies of the product root and then takes the positive square root.",
+      "dependencies": "Section Two uses base-two logarithms and gives both Rényi divergences, including the infinity case. The Mathlib complex order expresses the ordinary positive semidefinite matrix condition.",
+      "hypotheses": "Positive semidefiniteness specifies the unique roots even when the input matrices are singular. A trace of a product of two positive semidefinite roots is real and nonnegative by cyclicity.",
+      "nonvacuity": "Every density matrix has a unique positive semidefinite square root, including rank-deficient matrices, so these definitions impose no invertibility constraint.",
+      "quantifiers": "The divergence definitions apply to any two density operators of the same size. In each witness they apply to the complementary state and the corresponding product comparison state.",
+      "scope_and_credit": "The formulas specialize Burri’s Equations Two dot Two and Two dot Three to order one half and use the same two density arguments as the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict order reverses under the exponential of the negative divergence, including its extension at positive infinity. Equal scores satisfy neither comparison.",
+      "clause": "opposite-strict-directions",
+      "conclusion": "A larger sandwiched divergence yields a strictly smaller Schumacher–Westmoreland bound, and a smaller sandwiched divergence yields a strictly larger bound. Together they rule out both possible uniform weak orders.",
+      "definitions": "The two real comparisons are between the exponential of the negative sandwiched divergence and the exponential of the negative optimized Petz divergence.",
+      "dependencies": "The strict reversal uses base-two logarithms, the nonempty bounded Petz score set and the two score identifications in Corollaries Two and Five.",
+      "hypotheses": "Each comparison is within a single admissible instance and evaluates both quantities on that instance’s complementary state.",
+      "nonvacuity": "Valid inputs with equal scores exist, but each conjunct requires an actual witness with a strict inequality in its own direction.",
+      "quantifiers": "The conjunction calls the existential witness predicate twice. Each occurrence chooses its own dimensions, vector and channel isometry.",
+      "scope_and_credit": "Burri explicitly poses Question Two on page eight and reports both strict directions numerically on page nine, with a further discussion on page ten.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5420f8ff19222963ad0efe3593dbb981f4ab0187074033fae74f276043988eda",
+  "repository": "lean4human/L4H-20261211-065905-6352-SchumacherWestmorelandBoundVersusPetzFidelity",
+  "reviewer_operation": "site-review-MqJRz3UrbG2bNTfuOW1wjhY_9BaCyfrWcQN4m8N8vhE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Two in Section Three C of Burri’s first arXiv version isolates the Schumacher–Westmoreland bound and the ordinary Petz fidelity. The frozen manuscript and Lean together cover the finite-dimensional input and channel, the complementary state and its marginals, the two half-order divergences and their singular cases, the single environment-state optimization, and both strict directions on separately chosen instances. Exponentiation transfers the optimized logarithmic quantities to the two real scores. The reported numerical directions are the exact witness obligations, while the separately numbered Question One concerns actual decoder fidelities.",
+  "source_digest": "06c866293c642cd6b19d714e071cad8224adc4af22980f0b7f1d0b10ba18e769",
+  "target_id": "proposition"
+}
